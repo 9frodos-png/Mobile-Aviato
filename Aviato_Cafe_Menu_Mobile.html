@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aviato Café — Mobile Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Jost:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  html{scroll-behavior:smooth}
+  :root{
+    --navy:#16263B; --navy2:#20395B; --navyd:#0E1B2C;
+    --cream:#F4EFE3; --cream2:#EBE3D1; --paper:#F7F2E7;
+    --sky1:#D6EAF4; --sky2:#A8CFE8; --sky3:#7DB4DD;
+    --gold:#C7A24E; --gold2:#E0C079; --golddk:#9C7A33;
+    --ink:#172230; --muted:#5E6B7A; --line:#C9D6E0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#0a121d;-webkit-text-size-adjust:100%}
+  body{font-family:'Jost',system-ui,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);
+    display:flex;justify-content:center;-webkit-font-smoothing:antialiased}
+  .app{width:100%;max-width:460px;background:var(--paper);position:relative;overflow:hidden;min-height:100vh}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;background:linear-gradient(180deg,#0E1B2C 0%,#16263B 55%,#20395B 100%);
+    padding:26px 22px 30px;text-align:center;overflow:hidden}
+  .hero .cloud{position:absolute;background:rgba(255,255,255,.10);border-radius:50%;filter:blur(1px)}
+  .hero .c1{width:120px;height:34px;top:30px;left:-30px}
+  .hero .c2{width:150px;height:40px;top:70px;right:-40px}
+  .plane{position:absolute;top:24px;right:26px;width:30px;height:30px;opacity:.9;transform:rotate(16deg)}
+  .badge{width:74px;height:74px;border-radius:50%;background:var(--navyd);border:2px solid var(--gold);
+    margin:6px auto 14px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+  .badge svg{width:40px;height:40px;transform:rotate(-45deg)}
+  .brand{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:900;font-size:60px;
+    line-height:.85;color:var(--gold2);position:relative;z-index:2}
+  .sub{font-family:'Jost',system-ui,sans-serif;font-size:13px;letter-spacing:8px;color:var(--cream);
+    margin-top:8px;padding-left:8px}
+  .rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 6px}
+  .rule i{display:block;width:40px;height:1px;background:var(--gold)}
+  .rule svg{width:13px;height:13px}
+  .tag{font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-style:italic;font-size:18px;color:#C3D2E0}
+  .gate{margin-top:14px;font-size:11px;letter-spacing:3px;color:var(--gold2)}
+
+  /* ===== SECTION HEAD ===== */
+  .sec{padding:26px 18px 6px}
+  .sec.dark{background:var(--navyd)}
+  .sec.sky{background:linear-gradient(180deg,var(--sky1),#E9F2F8)}
+  .kick{font-size:11px;letter-spacing:3px;font-weight:600;color:var(--golddk);text-align:center}
+  .sec.dark .kick{color:var(--gold2)}
+  .htitle{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:30px;color:var(--navy);
+    text-align:center;margin-top:3px;line-height:1}
+  .sec.dark .htitle{color:var(--cream)}
+  .hsub{font-family:'Cormorant Garamond',Garamond,serif;font-style:italic;font-size:15px;color:var(--muted);
+    text-align:center;margin-top:5px}
+  .sec.dark .hsub{color:#9FB3C6}
+
+  /* ===== ITEM ROW ===== */
+  .items{padding:14px 16px 6px}
+  .sec.dark .items, .sec.sky .items{padding:14px 16px 6px}
+  .row{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #ECE4CF;border-radius:16px;
+    padding:13px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(20,34,48,.06)}
+  .sec.dark .row{background:#1B2C45;border-color:#33486A;box-shadow:none}
+  .disc{flex:none;width:58px;height:58px;border-radius:50%;background:#F3ECD8;border:1.5px solid var(--gold);
+    display:flex;align-items:center;justify-content:center}
+  .sec.dark .disc{background:#24395B;border-color:var(--gold2)}
+  .disc svg{width:34px;height:34px}
+  .txt{flex:1;min-width:0}
+  .nm{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:16px;color:var(--navy);
+    text-transform:uppercase;letter-spacing:.3px;line-height:1.1}
+  .sec.dark .nm{color:var(--gold2)}
+  .ds{font-family:'Cormorant Garamond',Garamond,serif;font-style:italic;font-size:15px;color:var(--muted);
+    line-height:1.3;margin-top:3px}
+  .sec.dark .ds{color:#C3D2E0}
+
+  /* ===== FOOTER ===== */
+  .foot{background:var(--navy);text-align:center;padding:30px 22px 36px;margin-top:8px}
+  .foot .fbadge{width:60px;height:60px;border-radius:50%;background:var(--navyd);border:2px solid var(--gold);
+    margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
+  .foot .fbadge svg{width:32px;height:32px;transform:rotate(-45deg)}
+  .foot .ft1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:23px;color:var(--cream);line-height:1.15}
+  .foot .ft2{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-style:italic;font-size:30px;color:var(--gold2);margin-top:2px}
+  .foot .fline{width:120px;height:1px;background:var(--gold);margin:16px auto}
+  .foot .fnote{font-family:'Cormorant Garamond',Garamond,serif;font-style:italic;font-size:15px;color:#C3D2E0;line-height:1.45}
+  .foot .fmeta{margin-top:18px;font-size:11px;letter-spacing:2px;color:var(--gold2)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="cloud c1"></span><span class="cloud c2"></span>
+    <svg class="plane" viewBox="0 0 24 24" fill="#F4EFE3"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z"/></svg>
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="#C7A24E"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z"/></svg>
+    </div>
+    <div class="brand">Aviato</div>
+    <div class="sub">CAFÉ</div>
+    <div class="rule"><i></i><svg viewBox="0 0 24 24" fill="#C7A24E"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z"/></svg><i></i></div>
+    <div class="tag">Take Your Coffee to New Heights</div>
+    <div class="gate">BOARDING NOW · GATE A12 · ALL DAY</div>
+  </div>
+
+  <!-- SIGNATURE FLIGHT -->
+  <div class="sec">
+    <div class="kick">BOARDING · SIGNATURE</div>
+    <div class="htitle">Signature Flight</div>
+    <div class="hsub">Our flagship espresso line</div>
+  </div>
+  <div class="items">
+    <div class="row">
+      <div class="disc"><svg viewBox="0 0 80 80"><path d="M22 30h30v20a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14z" fill="#caa56e"/><path d="M52 34h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#9C7A33" stroke-width="4"/><rect x="20" y="64" width="34" height="5" rx="2.5" fill="#5A3A22"/></svg></div>
+      <div class="txt"><div class="nm">Captain's Latte</div><div class="ds">Smooth, balanced espresso with silky steamed milk.</div></div>
+    </div>
+    <div class="row">
+      <div class="disc"><svg viewBox="0 0 80 80"><path d="M22 32h30v16a13 13 0 0 1-13 13h-4a13 13 0 0 1-13-13z" fill="#5A3A22"/><path d="M52 36h6a6 6 0 0 1 0 12h-6" fill="none" stroke="#9C7A33" stroke-width="4"/><rect x="20" y="63" width="34" height="5" rx="2.5" fill="#3A2614"/></svg></div>
+      <div class="txt"><div class="nm">Autopilot Coffee</div><div class="ds">Classic Americano — clean, simple, cruise-ready.</div></div>
+    </div>
+    <div class="row">
+      <div class="disc"><svg viewBox="0 0 80 80"><path d="M20 30h40l-4 26a9 9 0 0 1-9 8H33a9 9 0 0 1-9-8z" fill="#C9A56A"/><rect x="18" y="26" width="44" height="6" rx="3" fill="#9C7A33"/></svg></div>
+      <div class="txt"><div class="nm">Final Approach</div><div class="ds">Caramel-kissed espresso for a sweet, soft landing.</div></div>
+    </div>
+    <div class="row">
+      <div class="disc"><svg viewBox="0 0 80 80"><rect x="26" y="22" width="28" height="42" rx="5" fill="#7a4a28"/><rect x="26" y="22" width="28" height="13" rx="5" fill="#9C7A33"/><rect x="36" y="12" width="8" height="12" rx="3" fill="#5A3A22"/></svg></div>
+      <div class="txt"><div class="nm">Jetstream Cold Brew</div><div class="ds">Slow-steeped cold brew — smooth, bold, refreshing.</div></div>
+    </div>
+    <div class="row">
+      <div class="disc"><svg viewBox="0 0 80 80"><path d="M22 30h30v20a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14z" fill="#4a2c18"/><path d="M52 34h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#9C7A33" stroke-width="4"/><path d="M28 24c3-5 9 3 12-2s9 4 12-1" stroke="#caa56e" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="txt"><div class="nm">Turbulence Mocha</div><div class="ds">Espresso mocha with an extra kick of dark chocolate.</div></div>
+    </div>
+  </div>
+
+  <!-- CLOUD SERIES -->
+  <div class="sec sky">
+    <div class="kick">CRUISING ALTITUDE · CLOUD SERIES</div>
+    <div class="htitle">Cloud Series</div>
+    <div class="hsub">Light, smooth and sky-soft</div>
+    <div class="items">
+      <div class="row">
+        <div class="disc"><svg viewBox="0 0 80 80"><path d="M22 30h30v20a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14z" fill="#6b4a2e"/><path d="M52 34h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#9C7A33" stroke-width="4"/><ellipse cx="37" cy="40" rx="13" ry="4" fill="#caa56e"/></svg></div>
+        <div class="txt"><div class="nm">Cloud Nine Latte</div><div class="ds">Premium chocolate — deep, velvety and indulgent.</div></div>
+      </div>
+      <div class="row">
+        <div class="disc"><svg viewBox="0 0 80 80"><path d="M22 30h30v20a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14z" fill="#6fa56a"/><path d="M52 34h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#9C7A33" stroke-width="4"/><path d="M30 36c4-7 12-7 16 0-5 3-11 3-16 0z" fill="#3E7A4E"/></svg></div>
+        <div class="txt"><div class="nm">Sky Matcha</div><div class="ds">Ceremonial-grade matcha whisked over cloud-soft milk.</div></div>
+      </div>
+      <div class="row">
+        <div class="disc"><svg viewBox="0 0 80 80"><rect x="26" y="24" width="28" height="40" rx="5" fill="#E7B84C"/><rect x="26" y="24" width="28" height="11" rx="5" fill="#C79A2E"/><circle cx="40" cy="46" r="6" fill="#fff" opacity=".35"/></svg></div>
+        <div class="txt"><div class="nm">Sunset in Cabin</div><div class="ds">Classic iced lemon tea — crisp and refreshing.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIGH ALTITUDE SPECIAL -->
+  <div class="sec dark">
+    <div class="kick">LIMITED · FOR THE CONNOISSEUR</div>
+    <div class="htitle">High Altitude Special</div>
+    <div class="hsub">Rare brews for adventurous palates</div>
+    <div class="items">
+      <div class="row">
+        <div class="disc"><svg viewBox="0 0 80 80"><path d="M40 18l5 14 15 1-11 10 4 15-13-8-13 8 4-15-11-10 15-1z" fill="#E0C079"/></svg></div>
+        <div class="txt"><div class="nm">Galaxy Coffee</div><div class="ds">Wine-process single origin — fruity, fermented, layered.</div></div>
+      </div>
+      <div class="row">
+        <div class="disc"><svg viewBox="0 0 80 80"><path d="M40 16c10 6 14 18 12 30l-6 6h-12l-6-6c-2-12 2-24 12-30z" fill="#E0C079"/><circle cx="40" cy="38" r="6" fill="#16263B"/><path d="M30 56l-6 10 10-4M50 56l6 10-10-4" fill="#C7A24E"/></svg></div>
+        <div class="txt"><div class="nm">Rocket Brew</div><div class="ds">Vietnam-style — bold coffee over rich condensed milk.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-FLIGHT MEAL -->
+  <div class="sec">
+    <div class="kick">GALLEY · IN-FLIGHT MEAL</div>
+    <div class="htitle">In-Flight Meal</div>
+    <div class="hsub">Hearty bites to fuel the journey</div>
+  </div>
+  <div class="items">
+    <div class="row">
+      <div class="disc"><svg viewBox="0 0 80 80"><path d="M18 42a22 12 0 0 0 44 0z" fill="#caa56e"/><ellipse cx="40" cy="42" rx="22" ry="7" fill="#E7D9A8"/><circle cx="33" cy="40" r="2" fill="#9C7A33"/><circle cx="44" cy="41" r="2" fill="#9C7A33"/><circle cx="39" cy="38" r="2" fill="#C79A2E"/></svg></div>
+      <div class="txt"><div class="nm">Captain's Fried Rice</div><div class="ds">Wok-fried rice with house seasoning and a crisp fried egg.</div></div>
+    </div>
+    <div class="row">
+      <div class="disc"><svg viewBox="0 0 80 80"><path d="M28 30h24l-3 30H31z" fill="#D43B36"/><rect x="34" y="20" width="5" height="18" rx="2" fill="#E7B84C"/><rect x="41" y="22" width="5" height="16" rx="2" fill="#E7B84C"/><rect x="48" y="24" width="5" height="14" rx="2" fill="#E7B84C"/></svg></div>
+      <div class="txt"><div class="nm">Runway Fries</div><div class="ds">Golden hand-cut fries, perfectly salted and crisp.</div></div>
+    </div>
+    <div class="row">
+      <div class="disc"><svg viewBox="0 0 80 80"><path d="M30 26c10-4 20 4 18 16-2 8-10 12-18 10-6-2-8-8-6-14l-6-4 6-2z" fill="#caa56e"/><rect x="22" y="50" width="14" height="4" rx="2" fill="#E7D9A8" transform="rotate(35 29 52)"/></svg></div>
+      <div class="txt"><div class="nm">Wings Platter</div><div class="ds">Crispy glazed wings — sticky, savoury, crowd-pleasing.</div></div>
+    </div>
+    <div class="row">
+      <div class="disc"><svg viewBox="0 0 80 80"><rect x="22" y="32" width="36" height="18" rx="9" fill="#E7B84C"/><rect x="22" y="40" width="36" height="6" fill="#caa56e"/><path d="M24 34c4-6 28-6 32 0z" fill="#D9A24C"/></svg></div>
+      <div class="txt"><div class="nm">Flight Bites</div><div class="ds">Bite-sized snacks and croquettes, made for sharing.</div></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="foot">
+    <div class="fbadge"><svg viewBox="0 0 24 24" fill="#C7A24E"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z"/></svg></div>
+    <div class="ft1">Take Your Coffee to</div>
+    <div class="ft2">New Heights</div>
+    <div class="fline"></div>
+    <div class="fnote">Did You Know — pilots &amp; cabin crew skip coffee before a flight to keep their focus sharp.</div>
+    <div class="fmeta">AVIATO CAFÉ · GATE A12 · @aviato.cafe</div>
+  </div>
+
+</div>
+</body>
+</html>
